@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="id" class="antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MesinCoding — Jual Beli Mesin Coding</title>
+    <meta
+      name="description"
+      content="MesinCoding — Platform jual beli mesin coding: workstations, server, rig, dan perangkat pengembangan."
+    />
+
+    <!-- Tailwind CDN (Play) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind config: extend colors for glassy gradients
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#7c5cff",
+              accent: "#00d4ff",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* small helper for liquid glass borders */
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px) saturate(120%);
+      }
+      .glass-dark {
+        background: linear-gradient(
+          135deg,
+          rgba(18, 18, 20, 0.45),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(8px) saturate(120%);
+      }
+    </style>
+  </head>
+  <body class="bg-[#0b0f13] text-slate-200 min-h-screen">
+    <div id="app" class="max-w-7xl mx-auto px-6 py-10">
+      <!-- Header -->
+      <header class="flex items-center justify-between mb-10">
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl glass flex items-center justify-center"
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="text-white/90"
+            >
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-semibold">MesinCoding</h1>
+            <p class="text-xs text-slate-400">
+              Jual & Beli Mesin Untuk Developer dan Tim
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <nav class="hidden md:flex gap-6 text-slate-300">
+            <a href="#produk" class="hover:text-white">Produk</a>
+            <a href="#layanan" class="hover:text-white">Layanan</a>
+            <a href="#kontak" class="hover:text-white">Kontak</a>
+          </nav>
+
+          <button id="theme-toggle" class="glass px-3 py-2 rounded-md text-sm">
+            Dark
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section class="grid md:grid-cols-2 gap-8 items-center mb-12">
+        <div>
+          <h2 class="text-4xl font-extrabold mb-4 leading-tight">
+            Mesin untuk produktivitas developer modern
+          </h2>
+          <p class="text-slate-400 mb-6">
+            Jual beli workstation, server, dan rig yang dioptimalkan untuk
+            pemrograman, kompilasi, dan deployment. Garansi & inspeksi teknis
+            sebelum kirim.
+          </p>
+
+          <div class="flex gap-3">
+            <a
+              href="#produk"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-primary to-accent text-black font-semibold shadow-lg"
+              >Lihat Produk</a
+            >
+            <a
+              href="#kontak"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg glass"
+              >Hubungi Kami</a
+            >
+          </div>
+
+          <ul class="mt-8 grid grid-cols-2 gap-4 text-sm text-slate-400">
+            <li>✓ Inspeksi hardware & benchmark</li>
+            <li>✓ Pengiriman ke seluruh Indonesia</li>
+            <li>✓ Opsi trade-in & buyback</li>
+            <li>✓ Dukungan setup remote</li>
+          </ul>
+        </div>
+
+        <div class="relative">
+          <div
+            class="w-full h-64 md:h-80 rounded-2xl glass-dark overflow-hidden shadow-2xl"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1581093458791-7b5d0e16f5b0?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c0c1f7b0c9bdf3f5b0b5c4b8d9a3e0d"
+              alt="Workstation"
+              class="w-full h-full object-cover brightness-90"
+            />
+            <div
+              class="absolute bottom-4 left-4 bg-gradient-to-r from-black/40 to-transparent rounded-xl p-4"
+            >
+              <h3 class="text-lg font-semibold">Workstation Ryzen 9 — Ready</h3>
+              <p class="text-xs text-slate-300">
+                32GB RAM • 1TB NVMe • RTX 4070
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layanan / Fitur -->
+      <section id="layanan" class="mb-12">
+        <h3 class="text-2xl font-bold mb-6">Layanan Kami</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">Jual Mesin Baru</h4>
+            <p class="text-slate-400 text-sm mb-4">
+              Stok workstation & server baru dari brand terpercaya. Paket custom
+              sesuai kebutuhan tim Anda.
+            </p>
+            <a class="text-sm text-accent hover:underline"
+              >Pelajari lebih lanjut →</a
+            >
+          </article>
+
+          <article class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">Beli Mesin Bekas</h4>
+            <p class="text-slate-400 text-sm mb-4">
+              Kami membeli mesin bekas dalam kondisi baik. Proses penilaian
+              cepat dan pembayaran transparan.
+            </p>
+            <a class="text-sm text-accent hover:underline">Kirim penawaran →</a>
+          </article>
+
+          <article class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">Trade-in & Buyback</h4>
+            <p class="text-slate-400 text-sm mb-4">
+              Tukar mesin lama Anda untuk diskon pembelian unit baru atau
+              dapatkan penilaian buyback.
+            </p>
+            <a class="text-sm text-accent hover:underline">Mulai trade-in →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Produk / Galeri -->
+      <section id="produk" class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-bold">Produk & Listing</h3>
+          <a class="text-sm text-slate-400 hover:text-white">Lihat semua</a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="rounded-2xl glass p-4">
+            <img
+              src="assets/mesin1.webp"
+              alt="Server"
+              class="w-full h-40 object-cover rounded-lg mb-4"
+            />
+            <h4 class="font-semibold">Server Intel Xeon</h4>
+            <p class="text-sm text-slate-400 mb-3">
+              64GB RAM • 2x 2TB SSD • ECC
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold">Rp 25.000.000</span>
+              <a class="text-sm text-accent">Beli</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl glass p-4">
+            <img
+              src="assets/mesin2.webp"
+              alt="Laptop"
+              class="w-full h-40 object-cover rounded-lg mb-4"
+            />
+            <h4 class="font-semibold">Laptop Developer — i7</h4>
+            <p class="text-sm text-slate-400 mb-3">16GB RAM • 512GB NVMe</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold">Rp 12.500.000</span>
+              <a class="text-sm text-accent">Beli</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl glass p-4">
+            <img
+              src="assets/mesin3.webp"
+              alt="Rig"
+              class="w-full h-40 object-cover rounded-lg mb-4"
+            />
+            <h4 class="font-semibold">GPU Rig — Rendering</h4>
+            <p class="text-sm text-slate-400 mb-3">128GB RAM • Multi-GPU</p>
+            <div class="flex items-center justify-between">
+              <span class="font-bold">Rp 55.000.000</span>
+              <a class="text-sm text-accent">Beli</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontak -->
+      <section id="kontak" class="mb-16">
+        <h3 class="text-2xl font-bold mb-4">Kontak & Permintaan Penilaian</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <form class="space-y-4 glass p-6 rounded-2xl">
+            <div>
+              <label class="text-sm text-slate-300">Nama</label>
+              <input
+                type="text"
+                class="mt-2 w-full rounded-md bg-transparent border border-white/5 p-3 focus:outline-none"
+                placeholder="Nama Anda"
+              />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Email</label>
+              <input
+                type="email"
+                class="mt-2 w-full rounded-md bg-transparent border border-white/5 p-3 focus:outline-none"
+                placeholder="email@domain.com"
+              />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300"
+                >Pesan / Spesifikasi mesin</label
+              >
+              <textarea
+                class="mt-2 w-full rounded-md bg-transparent border border-white/5 p-3 h-28 focus:outline-none"
+                placeholder="Masukkan spesifikasi atau pertanyaan..."
+              ></textarea>
+            </div>
+            <div>
+              <button
+                class="px-5 py-3 rounded-lg bg-gradient-to-r from-primary to-accent text-black font-semibold"
+              >
+                Kirim Pesan
+              </button>
+            </div>
+          </form>
+
+          <div class="space-y-4">
+            <div class="glass p-6 rounded-2xl">
+              <h4 class="font-semibold">Alamat</h4>
+              <p class="text-sm text-slate-400">
+                Jalan Contoh No. 123, Jakarta
+              </p>
+            </div>
+
+            <div class="glass p-6 rounded-2xl">
+              <h4 class="font-semibold">Jam Operasional</h4>
+              <p class="text-sm text-slate-400">
+                Sen–Jum: 09:00–18:00 • Sab: 10:00–15:00
+              </p>
+            </div>
+
+            <div class="glass p-6 rounded-2xl">
+              <h4 class="font-semibold">Support</h4>
+              <p class="text-sm text-slate-400">
+                support@mesincoding.id • +62 812 3456 7890
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-6 text-slate-400 text-sm">
+        <div
+          class="border-t border-white/6 pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <div>© 2026 MesinCoding. Semua hak dilindungi.</div>
+          <div class="flex gap-4">
+            <a class="hover:underline">Kebijakan Privasi</a>
+            <a class="hover:underline">Syarat & Ketentuan</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Theme toggle: toggles `dark` class on <html>
+      const themeToggle = document.getElementById("theme-toggle");
+      const htmlEl = document.documentElement;
+      // initialize from prefers-color-scheme
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (prefersDark) htmlEl.classList.add("dark");
+      function updateButton() {
+        themeToggle.textContent = htmlEl.classList.contains("dark")
+          ? "Light"
+          : "Dark";
+      }
+      updateButton();
+      themeToggle.addEventListener("click", () => {
+        htmlEl.classList.toggle("dark");
+        updateButton();
+      });
+
+      // adapt glass style for light/dark (if user toggles to light, adjust classes)
+      const observer = new MutationObserver(() => {
+        const isDark = htmlEl.classList.contains("dark");
+        document.querySelectorAll(".glass").forEach((el) => {
+          el.style.border = isDark
+            ? "1px solid rgba(255,255,255,0.06)"
+            : "1px solid rgba(0,0,0,0.06)";
+        });
+        document.querySelectorAll(".glass-dark").forEach((el) => {
+          el.style.border = isDark
+            ? "1px solid rgba(255,255,255,0.04)"
+            : "1px solid rgba(0,0,0,0.06)";
+        });
+      });
+      observer.observe(htmlEl, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    </script>
+
+    <!-- Chatbot widget -->
+    <div id="chat-root" class="fixed bottom-6 right-6 z-50">
+      <div
+        id="chat-window"
+        class="hidden w-80 h-96 rounded-2xl glass-dark flex flex-col overflow-hidden shadow-2xl"
+      >
+        <div
+          class="px-4 py-3 flex items-center justify-between border-b border-white/6"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-black font-bold"
+            >
+              MC
+            </div>
+            <div>
+              <div class="text-sm font-semibold">MesinCoding Chat</div>
+              <div class="text-xs text-slate-400">
+                Butuh bantuan? Tanyakan pada kami.
+              </div>
+            </div>
+          </div>
+          <button id="chat-close" class="text-slate-300 hover:text-white">
+            ✕
+          </button>
+        </div>
+
+        <div
+          id="chat-messages"
+          class="flex-1 p-3 space-y-3 overflow-y-auto text-sm"
+        >
+          <!-- messages injected here -->
+        </div>
+
+        <form id="chat-form" class="p-3 border-t border-white/6">
+          <div class="flex gap-2">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ketik pesan..."
+              class="flex-1 rounded-xl bg-transparent border border-white/6 px-3 py-2 text-sm focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="px-3 py-2 rounded-xl bg-gradient-to-r from-primary to-accent text-black text-sm"
+            >
+              Kirim
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <button
+        id="chat-toggle"
+        class="w-14 h-14 rounded-full glass flex items-center justify-center text-white text-xl shadow-lg"
+      >
+        💬
+      </button>
+    </div>
+
+    <script>
+      // Simple chatbot widget
+      (function () {
+        const CHATBOT_API_URL = ""; // <-- isi dengan endpoint backend Anda, mis. 'https://api.example.com/chat'
+
+        const toggleBtn = document.getElementById("chat-toggle");
+        const chatWindow = document.getElementById("chat-window");
+        const closeBtn = document.getElementById("chat-close");
+        const form = document.getElementById("chat-form");
+        const input = document.getElementById("chat-input");
+        const messagesEl = document.getElementById("chat-messages");
+
+        function saveHistory(history) {
+          localStorage.setItem(
+            "mesincoding_chat_history",
+            JSON.stringify(history),
+          );
+        }
+        function loadHistory() {
+          try {
+            return JSON.parse(
+              localStorage.getItem("mesincoding_chat_history") || "[]",
+            );
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function renderMessage(msg) {
+          const wrapper = document.createElement("div");
+          if (msg.role === "user") {
+            wrapper.className = "flex justify-end";
+            wrapper.innerHTML = `<div class="bg-gradient-to-r from-primary to-accent text-black px-3 py-2 rounded-xl max-w-[85%]">${escapeHtml(msg.content)}</div>`;
+          } else {
+            wrapper.className = "flex justify-start";
+            wrapper.innerHTML = `<div class="bg-white/5 px-3 py-2 rounded-xl max-w-[85%] text-slate-200">${escapeHtml(msg.content)}</div>`;
+          }
+          messagesEl.appendChild(wrapper);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        function appendAndSave(role, content) {
+          const history = loadHistory();
+          const msg = { role, content, ts: Date.now() };
+          history.push(msg);
+          saveHistory(history);
+          renderMessage(msg);
+        }
+
+        function showWindow() {
+          chatWindow.classList.remove("hidden");
+          toggleBtn.classList.add("hidden");
+          // load history
+          const history = loadHistory();
+          messagesEl.innerHTML = "";
+          history.forEach(renderMessage);
+        }
+        function hideWindow() {
+          chatWindow.classList.add("hidden");
+          toggleBtn.classList.remove("hidden");
+        }
+
+        toggleBtn.addEventListener("click", showWindow);
+        closeBtn.addEventListener("click", hideWindow);
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+          appendAndSave("user", text);
+          input.value = "";
+
+          // show typing indicator
+          const typing = { role: "bot", content: "..." };
+          renderMessage(typing);
+
+          try {
+            let reply = "";
+            if (CHATBOT_API_URL) {
+              // call backend
+              const history = loadHistory();
+              const res = await fetch(CHATBOT_API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text, history }),
+              });
+              const data = await res.json();
+              reply = data.reply || "Maaf, saya belum bisa menjawab itu.";
+            } else {
+              // fallback local rules
+              reply = fallbackReply(text);
+            }
+
+            // remove typing (last child) and append real reply
+            if (messagesEl.lastChild)
+              messagesEl.removeChild(messagesEl.lastChild);
+            appendAndSave("bot", reply);
+          } catch (err) {
+            if (messagesEl.lastChild)
+              messagesEl.removeChild(messagesEl.lastChild);
+            appendAndSave("bot", "Maaf, terjadi kesalahan. Coba lagi nanti.");
+            console.error("Chatbot error", err);
+          }
+        });
+
+        function fallbackReply(text) {
+          const t = text.toLowerCase();
+          if (t.includes("harga") || t.includes("harga"))
+            return "Harga tergantung spesifikasi. Sebutkan model dan spesifikasi agar kami bisa bantu estimasi.";
+          if (t.includes("garansi") || t.includes("garansi"))
+            return "Kami menyediakan garansi 3–12 bulan tergantung produk. Kirim detail mesin untuk penilaian lengkap.";
+          if (t.includes("trade") || t.includes("trade-in"))
+            return "Anda dapat memulai proses trade-in dengan mengisi formulir kontak di halaman. Sertakan foto & spesifikasi.";
+          if (t.includes("halo") || t.includes("hai") || t.includes("hi"))
+            return "Halo! Ada yang bisa kami bantu seputar mesin atau layanan kami?";
+          return 'Terima kasih, kami akan memproses pertanyaan Anda. Untuk jawaban cepat sebutkan kata kunci seperti "harga", "garansi", atau "trade-in".';
+        }
+
+        // keyboard shortcut: press "/" to focus chat input
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "/" &&
+            document.activeElement.tagName !== "INPUT" &&
+            document.activeElement.tagName !== "TEXTAREA"
+          ) {
+            e.preventDefault();
+            if (chatWindow.classList.contains("hidden")) showWindow();
+            input.focus();
+          }
+        });
+
+        // show toast hint on first load
+        if (!localStorage.getItem("mesincoding_chat_seen")) {
+          localStorage.setItem("mesincoding_chat_seen", "1");
+          // small pulse animation could be added; keep simple
+        }
+      })();
+    </script>
+  </body>
+</html>
